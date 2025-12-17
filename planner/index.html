@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>모의고사 플래너</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="loginBox" class="container">
+  <h2>🔐 로그인</h2>
+  <input id="username" placeholder="아이디 입력">
+  <button onclick="login()">로그인</button>
+</div>
+
+<div id="plannerBox" class="container hidden">
+
+  <div class="top">
+    <h2 id="welcome"></h2>
+    <button onclick="logout()">로그아웃</button>
+  </div>
+
+  <!-- 📅 시험 날짜 -->
+  <div class="exam-box">
+    <h3>📅 시험 날짜 등록</h3>
+    <input type="date" id="examDate">
+    <button onclick="saveExamDate()">저장</button>
+    <div id="dDay">D-Day: -</div>
+  </div>
+
+  <!-- 🗓 캘린더 -->
+  <div class="calendar-box">
+    <h3>🗓 이번 달 캘린더</h3>
+    <div id="calendar"></div>
+  </div>
+
+  <!-- ⏱ 타이머 -->
+  <div class="timer-box">
+    <h3>📝 모의고사 전용 타이머</h3>
+
+    <div class="subject-buttons">
+      <button onclick="setExamTimer('korean')">국어</button>
+      <button onclick="setExamTimer('math')">수학</button>
+      <button onclick="setExamTimer('english')">영어</button>
+      <button onclick="setExamTimer('science')">탐구</button>
+    </div>
+
+    <div class="timer-display" id="timer">00:00</div>
+
+    <div class="timer-controls">
+      <input type="number" id="minutes" placeholder="분">
+      <button class="start" onclick="startTimer()">시작</button>
+      <button class="pause" onclick="pauseTimer()">일시정지</button>
+      <button class="reset" onclick="resetTimer()">초기화</button>
+    </div>
+  </div>
+
+  <!-- 플랜 -->
+  <div class="input-box">
+    <input type="time" id="time">
+    <input id="plan" placeholder="할 일">
+    <button onclick="addPlan()">추가</button>
+  </div>
+
+  <ul id="planList"></ul>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
